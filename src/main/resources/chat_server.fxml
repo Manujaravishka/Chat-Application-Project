@@ -4,12 +4,96 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextArea?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.scene.shape.Circle?>
 
+<AnchorPane prefHeight="500.0" prefWidth="700.0" style="-fx-background-color: #1a1a2e;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="lk.ijse.chat_application_project.server.ChatServer">
+    <children>
+        <!-- Header with gradient and shadow -->
+        <AnchorPane layoutX="0.0" layoutY="0.0" prefHeight="90.0" prefWidth="700.0" style="-fx-background-color: linear-gradient(to right, #f093fb 0%, #f5576c 100%); -fx-background-radius: 0 0 20 20;">
+            <effect>
+                <DropShadow color="#00000066" radius="15" offsetY="5"/>
+            </effect>
+            <children>
+                <!-- Server Icon -->
+                <AnchorPane layoutX="20.0" layoutY="15.0" prefHeight="60.0" prefWidth="60.0" style="-fx-background-color: white; -fx-background-radius: 30; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0, 0, 2);">
+                    <children>
+                        <Label layoutX="15.0" layoutY="10.0" text="🖥" textFill="#f5576c">
+                            <font>
+                                <Font size="30.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </AnchorPane>
 
-<AnchorPane prefHeight="456.0" prefWidth="648.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="CONTROLLER_NAME">
-   <children>
-      <Label layoutX="241.0" layoutY="29.0" text="Welcome to the chat room!" />
-      <TextArea fx:id="txtServerStatus" layoutX="24.0" layoutY="91.0" prefHeight="288.0" prefWidth="600.0" />
-      <Button fx:id="addClientBtn" layoutX="24.0" layoutY="55.0" mnemonicParsing="false" onAction="#btnAddClientOnAction" text="ADD Client" />
-   </children>
+                <!-- Server Title and Status -->
+                <Label layoutX="95.0" layoutY="18.0" text="Chat Server" textFill="WHITE">
+                    <font>
+                        <Font name="System Bold" size="26.0" />
+                    </font>
+                </Label>
+                <AnchorPane layoutX="95.0" layoutY="50.0" prefHeight="20.0" prefWidth="120.0">
+                    <children>
+                        <Circle centerX="8.0" centerY="10.0" radius="5.0" fill="#4ade80">
+                            <effect>
+                                <DropShadow color="#4ade8099" radius="8" spread="0.5"/>
+                            </effect>
+                        </Circle>
+                        <Label layoutX="18.0" layoutY="2.0" text="Active" textFill="#4ade80">
+                            <font>
+                                <Font name="System Bold" size="13.0" />
+                            </font>
+                        </Label>
+                    </children>
+                </AnchorPane>
+
+                <!-- Add Client Button -->
+                <Button fx:id="addClientBtn" layoutX="550.0" layoutY="25.0" mnemonicParsing="false" onAction="#btnAddClientOnAction"
+                        text="ADD CLIENT" prefHeight="40.0" prefWidth="130.0"
+                        style="-fx-background-color: white; -fx-text-fill: #f5576c; -fx-background-radius: 20; -fx-font-weight: bold; -fx-font-size: 12; -fx-cursor: hand;">
+                    <font>
+                        <Font name="System Bold" size="12.0" />
+                    </font>
+                    <effect>
+                        <DropShadow color="#00000044" radius="8" offsetY="3"/>
+                    </effect>
+                </Button>
+            </children>
+        </AnchorPane>
+
+        <!-- Server Status Container -->
+        <AnchorPane layoutX="20.0" layoutY="110.0" prefHeight="370.0" prefWidth="660.0" style="-fx-background-color: #16213e; -fx-background-radius: 15; -fx-border-color: #2d3561; -fx-border-width: 1; -fx-border-radius: 15;">
+            <effect>
+                <DropShadow color="#00000033" radius="10" offsetY="3"/>
+            </effect>
+            <children>
+                <!-- Header Label for Logs -->
+                <Label layoutX="15.0" layoutY="10.0" text="Server Logs" textFill="#94a3b8">
+                    <font>
+                        <Font name="System Bold" size="14.0" />
+                    </font>
+                </Label>
+
+                <!-- Separator Line -->
+                <AnchorPane layoutX="15.0" layoutY="35.0" prefHeight="1.0" prefWidth="630.0" style="-fx-background-color: #2d3561;"/>
+
+                <!-- Server Status TextArea -->
+                <TextArea fx:id="txtServerStatus" layoutX="10.0" layoutY="45.0" prefHeight="310.0" prefWidth="640.0"
+                          promptText="Server logs will appear here..."
+                          style="-fx-font-size: 13px; -fx-background-color: transparent; -fx-text-fill: #e0e0e0; -fx-prompt-text-fill: #6b7280; -fx-border-width: 0; -fx-focus-color: transparent; -fx-faint-focus-color: transparent; -fx-font-family: 'Consolas', 'Monaco', 'Courier New', monospace;">
+                    <font>
+                        <Font name="Monospaced Regular" size="13.0" />
+                    </font>
+                </TextArea>
+            </children>
+        </AnchorPane>
+
+        <!-- Footer Info -->
+        <Label layoutX="20.0" layoutY="485.0" text="Server running on port 12345" textFill="#6b7280">
+            <font>
+                <Font size="11.0" />
+            </font>
+        </Label>
+    </children>
 </AnchorPane>

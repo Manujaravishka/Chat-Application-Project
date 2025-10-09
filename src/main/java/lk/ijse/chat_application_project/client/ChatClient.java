@@ -31,7 +31,7 @@ public class ChatClient {
     private boolean nameAccepted = false;
 
     public void initialize() {
-        // ListView cell customization
+
         messageView.setCellFactory(listView -> new ListCell<>() {
             @Override
             protected void updateItem(Object item, boolean empty) {
@@ -54,7 +54,7 @@ public class ChatClient {
             }
         });
 
-        // Connect to server
+
         try {
             Socket socket = new Socket("localhost", 3000); // must match server port
             out = new ObjectOutputStream(socket.getOutputStream());

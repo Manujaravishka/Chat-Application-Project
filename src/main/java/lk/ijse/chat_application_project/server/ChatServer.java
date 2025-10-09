@@ -4,6 +4,7 @@ import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
@@ -44,7 +45,6 @@ public class ChatServer {
         if (!isRunning) {
             startServer();
 
-            // Wait briefly to ensure server is ready before opening client
             try {
                 Thread.sleep(1000);
             } catch (InterruptedException ignored) {}
@@ -77,25 +77,29 @@ public class ChatServer {
         Platform.runLater(() -> {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/chat_client.fxml"));
-                Scene scene = new Scene(loader.load());
+                Parent root = loader.load();
+                Scene scene = new Scene(root);
+
                 Stage stage = new Stage();
                 stage.setTitle("Chat Client");
                 stage.setScene(scene);
                 stage.setResizable(false);
 
-                // Close connection on window close
+                stage.centerOnScreen();
+                stage.toFront();
+                stage.requestFocus();
+
                 ChatClient controller = loader.getController();
                 stage.setOnCloseRequest(event -> controller.closeConnection());
 
                 stage.show();
-                appendStatus("Client window opened successfully");
 
             } catch (IOException e) {
-                appendStatus("Error opening client window: " + e.getMessage());
                 e.printStackTrace();
             }
         });
     }
+
 
     private class ClientHandler implements Runnable {
         private Socket socket;
@@ -113,7 +117,7 @@ public class ChatServer {
                 out = new ObjectOutputStream(socket.getOutputStream());
                 in = new ObjectInputStream(socket.getInputStream());
 
-                // Request valid name
+
                 while (true) {
                     out.writeObject("SUBMITNAME");
                     clientName = (String) in.readObject();
@@ -132,7 +136,7 @@ public class ChatServer {
                     writers.add(out);
                 }
 
-                // Listen for messages
+
                 while (true) {
                     Object message = in.readObject();
                     if (message == null) break;
@@ -140,12 +144,12 @@ public class ChatServer {
                     if (message instanceof String) {
                         String text = (String) message;
 
-                        // TIME command
+
                         if (text.equalsIgnoreCase("TIME")) {
                             String time = LocalTime.now().toString();
                             broadcast("TIME " + time);
                         }
-                        // DATE command
+
                         else if (text.equalsIgnoreCase("DATE")) {
                             String date = LocalDate.now().toString();
                             broadcast("DATE " + date);
@@ -155,7 +159,7 @@ public class ChatServer {
                             broadcast("TEXT " + clientName + ": " + text);
                         }
                     }
-                    // Image
+
                     else if (message instanceof byte[]) {
                         broadcastImage("IMAGE " + clientName, (byte[]) message);
                     }
