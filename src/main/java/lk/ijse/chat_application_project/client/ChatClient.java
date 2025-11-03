@@ -139,7 +139,7 @@ public class ChatClient {
     public void closeConnection() {
         try {
             if (out != null) out.close();
-            if (in != null) in.close();
+            if (in  != null)  in .close();
         } catch (IOException e) {
             appendStatus("Unable to close connection");
         }

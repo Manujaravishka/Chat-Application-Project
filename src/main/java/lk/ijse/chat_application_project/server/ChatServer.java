@@ -83,7 +83,8 @@ public class ChatServer {
                 Stage stage = new Stage();
                 stage.setTitle("Chat Client");
                 stage.setScene(scene);
-                stage.setResizable(false);
+                stage.setMinHeight(700);
+                stage.setMinWidth(700);
 
                 stage.centerOnScreen();
                 stage.toFront();

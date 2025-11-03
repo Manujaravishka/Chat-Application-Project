@@ -12,7 +12,6 @@ public class ChatLauncher extends Application {
     public void start(Stage stage) throws Exception {
         stage.setScene(new Scene(FXMLLoader.load(getClass().getResource("/chat_server.fxml"))));
         stage.setTitle("Chat Room");
-        stage.setResizable(false);
         stage.centerOnScreen();
         stage.show();
 
